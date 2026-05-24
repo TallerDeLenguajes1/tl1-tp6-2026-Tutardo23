@@ -6,37 +6,53 @@ b=a;
 Console.WriteLine("valor de a:"+a);
 Console.WriteLine("valor de b:"+b);
 
-// Ejercicio 1 
-Console.WriteLine("Por favor, ingresa un número:");
+// Ejercicio 2 
+int opcion;
+bool esNumero;
+int resultado = 0;
 
-string textoIngresado = Console.ReadLine();
-int numeroReal;
-int Invertido = 0;
+do {
+    Console.WriteLine("Que queres hacer?");
+    Console.WriteLine("1: Sumar");
+    Console.WriteLine("2: Restar");
+    Console.WriteLine("3: Multiplicar");
+    Console.WriteLine("4: Dividir");
+    Console.WriteLine("0: Para no hacer mas");
+    Console.WriteLine("Ingresa el numero de lo que quieras hacer: ");
 
-bool esNumero = int.TryParse(textoIngresado, out numeroReal);
-if (esNumero)
-{
-     int numeroOriginal = numeroReal;
-    if(numeroReal > 0)
-    {
-        while (numeroReal > 0)
-    {
-        int ultimoDigito = numeroReal % 10; 
+    string textoIngresado = Console.ReadLine();
+    esNumero = int.TryParse(textoIngresado, out opcion);
 
-        Invertido = (Invertido * 10) + ultimoDigito; 
+    if (esNumero) {
+        if (opcion >= 1 && opcion <= 4) {
+            Console.WriteLine("Ingrese el primer numero");
+            string primerTexto = Console.ReadLine();
+            int primerNumero;
+            int.TryParse(primerTexto, out primerNumero);
 
-        numeroReal = numeroReal / 10; 
+            Console.WriteLine("Ingrese el Segundo numero");
+            string segundoTexto = Console.ReadLine();
+            int segundoNumero;
+            int.TryParse(segundoTexto, out segundoNumero);
+
+            switch (opcion) {
+                case 1:
+                    resultado = primerNumero + segundoNumero;
+                    Console.WriteLine("El resultado es: " + resultado);
+                    break;
+                case 2:
+                    resultado = primerNumero - segundoNumero;
+                    Console.WriteLine("El resultado es: " + resultado);
+                    break;
+                case 3:
+                    resultado = primerNumero * segundoNumero;
+                    Console.WriteLine("El resultado es: " + resultado);
+                    break;
+                case 4:
+                    resultado = primerNumero / segundoNumero;
+                    Console.WriteLine("El resultado es: " + resultado);
+                    break;
+            }
+        }
     }
-
-    Console.WriteLine("El número original era: " + numeroOriginal);
-    Console.WriteLine("El número invertido es: " + Invertido);
-    }
-    else
-    {
-        Console.WriteLine("El número " + numeroReal + " debe ser mayor que 0" );
-    }
-}
-else
-{
-    Console.WriteLine("NOOOOOOO'" + textoIngresado + "' no es un número entero. Escribiste letras o símbolos.");
-}
+} while (opcion != 0 || esNumero == false);
